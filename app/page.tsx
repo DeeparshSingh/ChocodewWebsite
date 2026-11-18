@@ -8,6 +8,11 @@ import { Trusted } from "@/components/home/trusted";
 import { CtaBanner } from "@/components/home/cta-banner";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

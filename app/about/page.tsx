@@ -6,6 +6,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About Chocodew",
+  alternates: { canonical: "/about" },
   description:
     "Learn about Chocodew's journey, mission, and values. Established in 2007, we're an ISO 9001:2015 certified leader in beverage vending solutions.",
 };

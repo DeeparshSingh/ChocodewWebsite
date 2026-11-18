@@ -4,6 +4,7 @@ import { CalculatorIntro } from "@/components/calculator/intro";
 
 export const metadata: Metadata = {
   title: "Premix Calculator",
+  alternates: { canonical: "/calculator" },
   description:
     "Calculate your monthly premix requirements for tea, coffee, or soup with our easy-to-use premix calculator.",
 };

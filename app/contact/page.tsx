@@ -6,6 +6,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact Us",
+  alternates: { canonical: "/contact" },
   description: "Get in touch with Chocodew for any inquiries about our products or services. We're always happy to help!",
 };
 
