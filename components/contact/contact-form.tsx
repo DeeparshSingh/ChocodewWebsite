@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,7 +10,8 @@ import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { MessageCircle } from "lucide-react";
+import { enquiryText, openWhatsApp } from "@/lib/whatsapp";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters long"),
@@ -24,51 +24,22 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export function ContactForm() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
   });
 
-  const onSubmit = async (data: FormValues) => {
-    setIsSubmitting(true);
-    
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
-      
-      const result = await response.json();
-      
-      if (!response.ok) {
-        throw new Error(result.message || 'Something went wrong');
-      }
-      
-      toast({
-        title: "Message Sent",
-        description: "Thank you for your message. We'll get back to you shortly.",
-      });
-      
-      reset();
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: error instanceof Error ? error.message : "Something went wrong. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+  const onSubmit = (data: FormValues) => {
+    openWhatsApp(enquiryText(data));
+    toast({
+      title: "Almost done",
+      description: "Your message is ready in WhatsApp. Press send there to reach us.",
+    });
   };
 
   return (
@@ -81,7 +52,7 @@ export function ContactForm() {
         <CardHeader className="px-5 pb-4 sm:px-6 sm:pb-6">
           <CardTitle className="text-xl sm:text-2xl md:text-3xl font-semibold">Send Us a Message</CardTitle>
           <CardDescription className="text-base text-muted-foreground">
-            Fill out the form below and we&apos;ll get back to you as soon as possible.
+            Fill out the form and it opens in WhatsApp, ready to send. We&apos;ll reply as soon as possible.
           </CardDescription>
         </CardHeader>
         <CardContent className="p-5 sm:p-6 flex-1">
@@ -165,16 +136,9 @@ export function ContactForm() {
               type="submit" 
               className="w-full bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-md hover:shadow-lg font-roboto text-base" 
               size="lg"
-              disabled={isSubmitting}
             >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                  <span>Sending...</span>
-                </>
-              ) : (
-                <span>Send Message</span>
-              )}
+              <MessageCircle className="mr-2 h-5 w-5" />
+              <span>Send on WhatsApp</span>
             </Button>
           </motion.div>
         </form>

@@ -12,6 +12,7 @@ import { ProductEnquiryModal } from "@/components/products/product-enquiry-modal
 import { ImageLightbox } from "@/components/products/image-lightbox";
 import { ProductImageCarousel } from "@/components/products/product-image-carousel";
 import { Nums } from "@/components/fx/nums";
+import { openWhatsApp } from "@/lib/whatsapp";
 
 interface ProductDetailsProps {
   product: Product;
@@ -29,8 +30,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent(`Hi, I'm interested in ${product.name}`);
-    window.open(`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${message}`, '_blank');
+    openWhatsApp(`Hi, I'm interested in ${product.name}`);
   };
 
   return (

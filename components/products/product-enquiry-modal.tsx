@@ -5,12 +5,12 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Product } from "@/types/product";
 import { useToast } from "@/hooks/use-toast";
+import { enquiryText, openWhatsApp } from "@/lib/whatsapp";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters long"),
@@ -29,13 +29,11 @@ interface ProductEnquiryModalProps {
 }
 
 export function ProductEnquiryModal({ product, open, onOpenChange }: ProductEnquiryModalProps) {
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -44,30 +42,13 @@ export function ProductEnquiryModal({ product, open, onOpenChange }: ProductEnqu
     },
   });
 
-  const onSubmit = async (data: FormValues) => {
-    setIsSubmitting(true);
-    
-    try {
-      // In a real application, this would send the form data to an API endpoint
-      // For now, we'll simulate a successful submission
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      toast({
-        title: "Enquiry Submitted",
-        description: "We'll get back to you with more information shortly.",
-      });
-      
-      reset();
-      onOpenChange(false);
-    } catch (error) {
-      toast({
-        title: "Something went wrong",
-        description: "Your enquiry couldn't be submitted. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+  const onSubmit = (data: FormValues) => {
+    openWhatsApp(enquiryText(data, product.name));
+    toast({
+      title: "Almost done",
+      description: "Your enquiry is ready in WhatsApp. Press send there to reach us.",
+    });
+    onOpenChange(false);
   };
 
   return (
@@ -76,7 +57,7 @@ export function ProductEnquiryModal({ product, open, onOpenChange }: ProductEnqu
         <DialogHeader>
           <DialogTitle>Enquire About {product.name}</DialogTitle>
           <DialogDescription>
-            Fill out the form below and our team will get back to you with more information.
+            Fill out the form and it opens in WhatsApp, ready to send to our team.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -125,13 +106,10 @@ export function ProductEnquiryModal({ product, open, onOpenChange }: ProductEnqu
               type="button" 
               variant="outline" 
               onClick={() => onOpenChange(false)}
-              disabled={isSubmitting}
             >
               Cancel
             </Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? "Sending..." : "Send Enquiry"}
-            </Button>
+            <Button type="submit">Send on WhatsApp</Button>
           </DialogFooter>
         </form>
       </DialogContent>

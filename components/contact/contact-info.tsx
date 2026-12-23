@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
+import { openWhatsApp } from "@/lib/whatsapp";
 
 export function ContactInfo() {
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent("Hi, I'd like to know more about Chocodew products.");
-    window.open(`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${message}`, '_blank');
+    openWhatsApp("Hi, I'd like to know more about Chocodew products.");
   };
 
   return (

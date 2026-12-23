@@ -30,6 +30,7 @@ import {
   type Timeframe,
   monthlyRequirement,
 } from "@/lib/premixes";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 const TIMEFRAMES: { key: Timeframe; label: string }[] = [
   { key: "day", label: "Per day" },
@@ -37,7 +38,6 @@ const TIMEFRAMES: { key: Timeframe; label: string }[] = [
   { key: "month", label: "Per month" },
 ];
 
-const WA = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876333111";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 interface Result {
@@ -85,9 +85,7 @@ export function CalculatorCard() {
   };
 
   const orderMsg = result
-    ? encodeURIComponent(
-        `Hi Chocodew, I need about ${result.recommendedKg} kg of ${result.premixName} premix per month (${result.monthly} cups). Please share pricing.`
-      )
+    ? `Hi Chocodew, I need about ${result.recommendedKg} kg of ${result.premixName} premix per month (${result.monthly} cups). Please share pricing.`
     : "";
 
   return (
@@ -252,7 +250,7 @@ export function CalculatorCard() {
                 <div className="mt-8 flex flex-col gap-3">
                   <Button asChild size="lg" className="rounded-full">
                     <a
-                      href={`https://wa.me/${WA}?text=${orderMsg}`}
+                      href={whatsappUrl(orderMsg)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
